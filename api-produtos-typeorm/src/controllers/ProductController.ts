@@ -4,6 +4,8 @@ import { Product } from '../entities/Product'
 import { Like, MoreThan, Between} from "typeorm";
 import { Category } from "../entities/Category";
 import { AppError } from "../errors/AppError";
+import { CreateProductDto } from "../dtos/CreateProductDto";
+import { SearchProductDto } from "../dtos/SearchProductDto";
 
 export class ProductController {
     
@@ -12,7 +14,7 @@ export class ProductController {
         const productRepository = AppDataSource.getRepository(Product)
         const categoryRepository = AppDataSource.getRepository(Category)
 
-        const { nome, descricao, preco, estoque, categoryId } = req.body
+        const { nome, descricao, preco, estoque, categoryId } = req.body as CreateProductDto
 
         const existProduct = await productRepository.existsBy({nome: req.body.nome})
 
@@ -117,8 +119,7 @@ export class ProductController {
             order,
             page,
             limit
-        } = req.query
-        /* Implementar DTO para representar os dados */
+        } = req.queryDto as SearchProductDto
 
         const repository = AppDataSource.getRepository(Product)
 
