@@ -4,6 +4,7 @@ import { validateDto } from "../middlewares/validate";
 import { CreateProductDto } from "../dtos/CreateProductDto";
 import { UpdateProductDto } from "../dtos/UpdateProductDto";
 import { asyncHandler } from "../middlewares/asyncHandler";
+import { SearchProductDto } from "../dtos/SearchProductDto";
 
 
 const productRoutes = Router();
@@ -23,6 +24,7 @@ productRoutes.get(
 )
 productRoutes.get(
     '/products/search',
+    validateDto(SearchProductDto),
     asyncHandler((req, res) => productController.search(req, res))
 )
 productRoutes.get(
